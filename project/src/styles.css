@@ -1,0 +1,38 @@
+/* Self-hosted fonts (no Google Fonts request: works offline and keeps all data local) */
+@import '@fontsource/ubuntu/latin-400.css';
+@import '@fontsource/ubuntu/latin-500.css';
+@import '@fontsource/ubuntu/latin-700.css';
+@import '@fontsource/fira-code/latin-500.css';
+@import '@fontsource/fira-code/latin-600.css';
+@import '@fontsource/fira-code/latin-700.css';
+@import '@fontsource/wix-madefor-display/latin-600.css';
+@import '@fontsource/wix-madefor-display/latin-700.css';
+@import '@fontsource/material-symbols-outlined/latin-400.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Carried over from the Stitch export <style> blocks */
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+  display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+  box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+}
+[hidden] { display: none !important; }
+/* Icon font: ligature text stays invisible until the font is ready (never shows raw words like "videocam") */
+.material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; letter-spacing: normal; text-transform: none; font-feature-settings: 'liga'; -webkit-font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; visibility: hidden; }
+html.icons-ready .material-symbols-outlined { visibility: visible; }
+/* Visible keyboard focus everywhere (Stitch accent colour) */
+:focus-visible { outline: 2px solid #B8FF00; outline-offset: 2px; }
+.skip-link { position: absolute; left: 0.5rem; top: -4rem; z-index: 100; padding: 0.5rem 1rem; border-radius: 9999px; background: #B8FF00; color: #131F00; font-weight: 600; }
+.skip-link:focus { top: 0.5rem; }
+button:disabled, [aria-disabled='true'] { cursor: not-allowed; }
+@keyframes scanPulse { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+.pose-joint-pulse { transform-box: fill-box; transform-origin: center; animation: scanPulse 2.4s ease-in-out infinite; }
+@keyframes jointBeat { 0%, 100% { opacity: .8; transform: scale(1); } 50% { opacity: 1; transform: scale(1.16); } }
+.joint-active { transform-box: fill-box; transform-origin: center; animation: jointBeat 1.8s ease-in-out infinite; }
+#pose-skeleton-svg { transition: opacity 150ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .pose-joint-pulse, .joint-active { animation: none; }
+  html { scroll-behavior: auto; }
+}

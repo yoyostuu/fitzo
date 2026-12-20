@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your FITZA workout history. Stored only in this browser.">
+  <title>FITZA — Workout History</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23B8FF00%27/%3E%3Ccircle cx=%2716%27 cy=%269%27 r=%273.2%27 fill=%27%23131F00%27/%3E%3Cpath d=%27M8 14h16M16 14v7M16 21l-4 7M16 21l4 7%27 stroke=%27%23131F00%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 fill=%27none%27/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#111316">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-accent">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-16 flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm text-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-accent text-on-accent"><span class="material-symbols-outlined text-title-md" aria-hidden="true">accessibility_new</span></span>
+          <span class="font-headline text-title-lg" data-design-text-token="title-lg">FITZA</span>
+        </a>
+        <nav aria-label="Primary" class="flex items-center gap-gutter-md">
+          <a href="workout.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Live Studio</a>
+          <a href="history.html" aria-current="page" class="font-label text-label-lg text-accent">History</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-accent uppercase tracking-wider" data-design-text-token="mono-sm">Saved in this browser only</span>
+          <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Workout History</h1>
+        </div>
+        <a href="workout.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-accent text-on-accent font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change disabled:opacity-50"><span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span><span>Start a workout</span></a>
+      </div>
+
+      <div id="notice" hidden role="status" class="px-gutter-md py-3 rounded-md bg-warning-container text-on-warning-container border border-warning font-body text-body-md"></div>
+
+      <section id="stats" aria-label="Totals" class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md">
+        <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Sessions</span><span id="stat-sessions" class="font-mono text-mono-lg text-primary tabular-nums">0</span></div>
+        <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Total reps</span><span id="stat-reps" class="font-mono text-mono-lg text-primary tabular-nums">0</span><span id="stat-reps-detail" class="font-body text-body-sm text-on-surface-variant"></span></div>
+        <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Time trained</span><span id="stat-time" class="font-mono text-mono-lg text-primary tabular-nums">00:00</span></div>
+        <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Form consistency</span><span id="stat-consistency" class="font-mono text-mono-lg text-accent tabular-nums">—</span><span class="font-body text-body-sm text-on-surface-variant">of scored reps</span></div>
+      </section>
+
+      <div id="empty" hidden class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant items-center text-center py-gutter-xl">
+        <span class="material-symbols-outlined text-[48px] text-outline" aria-hidden="true">history</span>
+        <h2 class="font-headline text-title-lg text-primary">No workouts saved yet</h2>
+        <p class="font-body text-body-md text-on-surface-variant max-w-md">Finish a session in the Live Studio and it appears here. Only reps, sets, durations and form results are stored, in this browser.</p>
+        <a href="workout.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-accent text-on-accent font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change disabled:opacity-50">Open Live Studio</a>
+      </div>
+
+      <section id="progress-card" hidden aria-labelledby="progress-title" class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 id="progress-title" class="font-headline text-title-lg text-primary">Exercise Progress</h2>
+          <div id="progress-tabs" role="tablist" aria-label="Exercise" class="flex flex-wrap gap-gutter-xs"></div>
+        </header>
+        <div class="w-full h-56"><canvas id="progress-chart" role="img" aria-label="Reps and form consistency per session for the selected exercise"></canvas></div>
+        <p id="progress-note" class="font-body text-body-sm text-on-surface-variant"></p>
+      </section>
+
+      <section id="list-card" hidden aria-labelledby="list-title" class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 id="list-title" class="font-headline text-title-lg text-primary">Sessions</h2>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="btn-export-csv" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high border border-outline-variant font-label text-label-lg text-primary hover:border-accent transition-colors duration-state-change ease-state-change disabled:opacity-50 disabled:hover:border-outline-variant"><span class="material-symbols-outlined text-title-md" aria-hidden="true">table_view</span><span>Export CSV</span></button>
+            <button id="btn-export-json" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high border border-outline-variant font-label text-label-lg text-primary hover:border-accent transition-colors duration-state-change ease-state-change disabled:opacity-50 disabled:hover:border-outline-variant"><span class="material-symbols-outlined text-title-md" aria-hidden="true">data_object</span><span>Export JSON</span></button>
+            <button id="btn-clear-all" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-error-container text-on-error-container border border-error font-label text-label-lg hover:opacity-90 disabled:opacity-50"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_sweep</span><span>Clear all</span></button>
+          </div>
+        </header>
+        <ul id="session-list" class="flex flex-col gap-gutter-sm"></ul>
+      </section>
+
+      <aside class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant" aria-label="Privacy and data">
+        <h2 class="font-headline text-title-lg text-primary">Privacy &amp; data</h2>
+        <p class="font-body text-body-sm text-on-surface-variant">Pose processing runs locally in your browser. Webcam video and frames are never recorded, uploaded or stored. This history contains only workout numbers (reps, sets, durations, form results) and lives in this browser&rsquo;s local storage; clearing your browser data or using a different browser/device will not carry it over, so export a copy if you want to keep it. Form feedback is guidance from 2D camera landmarks, not medical advice.</p>
+      </aside>
+    </main>
+
+    <!-- Session detail dialog -->
+    <div id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-scrim/80">
+      <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1">
+            <span id="detail-status" class="font-mono text-mono-sm text-accent uppercase tracking-wider"></span>
+            <h2 id="detail-title" class="font-headline text-headline-md text-primary"></h2>
+          </div>
+          <button id="detail-close" type="button" aria-label="Close session details" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant text-primary hover:border-accent"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+        </header>
+        <div id="detail-stats" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm"></div>
+        <div id="detail-exercises" class="flex flex-wrap gap-gutter-xs"></div>
+        <div class="w-full h-48"><canvas id="detail-chart" role="img" aria-label="Good, flagged and unchecked reps per set"></canvas></div>
+        <div class="overflow-x-auto"><table class="w-full text-left font-body text-body-sm">
+          <caption class="sr-only">Set-by-set performance</caption>
+          <thead class="text-on-surface-variant font-label text-label-sm"><tr><th scope="col" class="py-2 pr-3">Set</th><th scope="col" class="py-2 pr-3">Exercise</th><th scope="col" class="py-2 pr-3">Time</th><th scope="col" class="py-2 pr-3">Reps</th><th scope="col" class="py-2 pr-3">Good</th><th scope="col" class="py-2 pr-3">Flagged</th><th scope="col" class="py-2 pr-3">Unchecked</th><th scope="col" class="py-2">Form</th></tr></thead>
+          <tbody id="detail-sets" class="text-primary tabular-nums"></tbody>
+        </table></div>
+        <footer class="flex flex-wrap items-center justify-end gap-gutter-sm">
+          <button id="detail-csv" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high border border-outline-variant font-label text-label-lg text-primary hover:border-accent transition-colors duration-state-change ease-state-change disabled:opacity-50 disabled:hover:border-outline-variant">Export CSV</button>
+          <button id="detail-json" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high border border-outline-variant font-label text-label-lg text-primary hover:border-accent transition-colors duration-state-change ease-state-change disabled:opacity-50 disabled:hover:border-outline-variant">Export JSON</button>
+          <button id="detail-delete" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-error-container text-on-error-container border border-error font-label text-label-lg hover:opacity-90 disabled:opacity-50">Delete session</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Confirmation dialog (used for delete / clear all) -->
+    <div id="confirm-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text" class="fixed inset-0 z-[60] flex items-center justify-center p-gutter-md bg-scrim/80">
+      <div class="w-full max-w-md flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant">
+        <h2 id="confirm-title" class="font-headline text-title-lg text-primary"></h2>
+        <p id="confirm-text" class="font-body text-body-md text-on-surface-variant"></p>
+        <footer class="flex justify-end gap-gutter-sm">
+          <button id="confirm-cancel" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high border border-outline-variant font-label text-label-lg text-primary hover:border-accent transition-colors duration-state-change ease-state-change disabled:opacity-50 disabled:hover:border-outline-variant">Cancel</button>
+          <button id="confirm-ok" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-error-container text-on-error-container border border-error font-label text-label-lg hover:opacity-90 disabled:opacity-50">Delete</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./src/history.js"></script>
+</body></html>

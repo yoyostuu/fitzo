@@ -1,0 +1,562 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITZA — Live Workout Session</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B8FF00',
+        'on-accent': '#131F00',
+        'primary': '#FFFFFF',
+        'on-primary': '#243600',
+        'primary-container': '#B2F700',
+        'on-primary-container': '#243600',
+        'secondary': '#ABD45C',
+        'on-secondary': '#243600',
+        'secondary-container': '#577A01',
+        'on-secondary-container': '#E2FFAA',
+        'tertiary': '#D5E4F8',
+        'on-tertiary': '#233241',
+        'background': '#111316',
+        'on-background': '#E2E2E6',
+        'surface': '#111316',
+        'surface-dim': '#111316',
+        'surface-bright': '#37393D',
+        'surface-container-lowest': '#0C0E11',
+        'surface-container-low': '#1A1C1F',
+        'surface-container': '#1E2023',
+        'surface-container-high': '#282A2D',
+        'surface-container-highest': '#333538',
+        'on-surface': '#E2E2E6',
+        'surface-variant': '#2C331E',
+        'on-surface-variant': '#C2CAAD',
+        'outline': '#8C9479',
+        'outline-variant': '#424A33',
+        'inverse-surface': '#E2E2E6',
+        'inverse-on-surface': '#2F3034',
+        'success': '#4AE176',
+        'on-success': '#003915',
+        'success-container': '#005321',
+        'on-success-container': '#6BFF8F',
+        'warning': '#FFBA4B',
+        'on-warning': '#442B00',
+        'warning-container': '#624000',
+        'on-warning-container': '#FFDDB1',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Ubuntu"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '700' }],
+        'mono-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes jointBeat {
+      0%, 100% { opacity: 0.8; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.16); }
+    }
+    .joint-active {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: jointBeat 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Session Header -->
+    <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-16 flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand + Back Link -->
+        <div class="flex items-center gap-gutter-md">
+          <a href="../landing/FitzaLanding.html" class="inline-flex items-center gap-gutter-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm" aria-label="Back to FITZA overview">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-accent text-on-accent">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">accessibility_new</span>
+            </span>
+            <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">FITZA</span>
+          </a>
+
+          <!-- COMPONENT: badge-status -->
+          <span id="session-status-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant text-accent font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+            <span id="session-status-text" data-design-text-token="label-sm">Live Pose Tracking</span>
+          </span>
+        </div>
+
+        <!-- Detected Exercise & Timer -->
+        <div class="flex items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm px-3 py-1.5 rounded-DEFAULT bg-surface-container border border-outline-variant">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Detected:</span>
+            <span id="detected-exercise-name" class="font-headline text-title-md text-primary" data-design-text-token="title-md">Bodyweight Squat</span>
+            <span class="font-mono text-mono-sm text-accent tabular-nums" data-design-text-token="mono-sm">98%</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs px-3 py-1.5 rounded-DEFAULT bg-surface-container border border-outline-variant">
+            <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">timer</span>
+            <span id="workout-timer" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">08:42</span>
+          </div>
+        </div>
+
+        <!-- Session Controls: Start / Pause / End -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <button id="btn-start-pause" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span id="btn-start-pause-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">pause</span>
+            <span id="btn-start-pause-label" data-design-text-token="label-lg">Pause</span>
+          </button>
+
+          <!-- COMPONENT: button-destructive -->
+          <button id="btn-end-session" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-error-container text-on-error-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error">
+            <span data-design-text-token="label-lg">End Session</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Immersive Workout Stage -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Centerpiece: Large Live Webcam Preview + Pose Skeleton Overlay (8 cols) -->
+      <section class="lg:col-span-8 flex flex-col gap-gutter-md" aria-label="Live camera pose preview">
+        <div class="relative rounded-lg overflow-hidden bg-surface-container-lowest border border-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQ4fScapnqUygVBMyipSbgnOCLdPkIVrOGf759gWNzUT0W1BBwy6BtB2k4oAVJMhz3aeJmP8M78FfuU0tMngbet1nhu4yDRa7QcZ7Fx5PhR4-YAIcYKkPHMqgwm2gxmiZ9fiSSjVVoP0ClHmPXYglMh7kcw_A451XZl4YOxf3PcWy-RFWAY7G6L2iY3iTjZL8E-iu8qXU0eL9CTb6vpZpZfh0KWQ0IBR_wLdwTFIqdI2sPT8R_qo7iOuAl" alt="Live webcam feed of athlete performing a bodyweight squat with real-time FITZA pose skeleton overlay" class="w-full h-auto block object-cover">
+
+          <!-- Real-Time Human Pose Skeleton Overlay -->
+          <svg id="pose-skeleton-svg" viewBox="0 0 1280 720" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+            <!-- Camera Alignment Reticle -->
+            <g stroke="#8C9479" stroke-width="1.5" fill="none" opacity="0.5">
+              <path d="M 32 64 L 32 32 L 64 32"></path>
+              <path d="M 1216 32 L 1248 32 L 1248 64"></path>
+              <path d="M 32 656 L 32 688 L 64 688"></path>
+              <path d="M 1216 688 L 1248 688 L 1248 656"></path>
+            </g>
+
+            <!-- Skeleton Connections (MediaPipe 33-Point Subset) -->
+            <g stroke="#B8FF00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.95">
+              <!-- Head / Neck -->
+              <line x1="605" y1="155" x2="650" y2="155"></line>
+              <line x1="650" y1="155" x2="675" y2="235"></line>
+              <!-- Shoulders -->
+              <line x1="625" y1="235" x2="675" y2="235"></line>
+              <!-- Far Arm (Right) -->
+              <line x1="625" y1="235" x2="510" y2="275"></line>
+              <line x1="510" y1="275" x2="375" y2="280"></line>
+              <!-- Near Arm (Left) -->
+              <line x1="675" y1="235" x2="545" y2="275"></line>
+              <line x1="545" y1="275" x2="400" y2="285"></line>
+              <!-- Torso -->
+              <line x1="675" y1="235" x2="790" y2="405"></line>
+              <line x1="625" y1="235" x2="745" y2="400"></line>
+              <line x1="745" y1="400" x2="790" y2="405"></line>
+              <!-- Far Leg (Right) -->
+              <line x1="745" y1="400" x2="595" y2="440"></line>
+              <line x1="595" y1="440" x2="675" y2="580"></line>
+              <!-- Near Leg (Left) -->
+              <line x1="790" y1="405" x2="695" y2="445"></line>
+              <line x1="695" y1="445" x2="755" y2="600"></line>
+            </g>
+
+            <!-- Live Joint Angle Arcs -->
+            <path d="M 735 426 A 42 42 0 0 0 722 486" fill="none" stroke="#4AE176" stroke-width="3" stroke-dasharray="4 3"></path>
+            <path d="M 754 358 A 45 45 0 0 0 744 420" fill="none" stroke="#B8FF00" stroke-width="2.5" stroke-dasharray="4 3"></path>
+
+            <!-- Keypoint Landmarks -->
+            <g fill="#B8FF00" stroke="#111316" stroke-width="2.5">
+              <circle cx="605" cy="155" r="5"></circle>
+              <circle cx="650" cy="155" r="5"></circle>
+              <circle cx="625" cy="235" r="6"></circle>
+              <circle cx="675" cy="235" r="7"></circle>
+              <circle cx="510" cy="275" r="5.5"></circle>
+              <circle cx="545" cy="275" r="6"></circle>
+              <circle cx="375" cy="280" r="5"></circle>
+              <circle cx="400" cy="285" r="5.5"></circle>
+              <circle cx="745" cy="400" r="6.5"></circle>
+              <circle cx="790" cy="405" r="7.5" class="joint-active"></circle>
+              <circle cx="595" cy="440" r="6.5"></circle>
+              <circle cx="695" cy="445" r="8" class="joint-active"></circle>
+              <circle cx="675" cy="580" r="6"></circle>
+              <circle cx="755" cy="600" r="6.5"></circle>
+            </g>
+
+            <!-- On-Skeleton Angle Badges -->
+            <g>
+              <rect x="615" y="458" width="96" height="32" rx="6" fill="#0C0E11" fill-opacity="0.9" stroke="#4AE176" stroke-width="1.5"></rect>
+              <text x="627" y="479" fill="#4AE176" font-family="Fira Code, monospace" font-size="14" font-weight="700">92° KNEE</text>
+
+              <rect x="808" y="388" width="92" height="32" rx="6" fill="#0C0E11" fill-opacity="0.9" stroke="#B8FF00" stroke-width="1.5"></rect>
+              <text x="820" y="409" fill="#B8FF00" font-family="Fira Code, monospace" font-size="14" font-weight="700">84° HIP</text>
+            </g>
+          </svg>
+
+          <!-- Top-Left Camera Source Pill -->
+          <div class="absolute top-gutter-md left-gutter-md flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-surface-container-lowest/90 border border-outline-variant">
+            <span class="material-symbols-outlined text-accent text-title-md" aria-hidden="true">videocam</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">WEBCAM · 1280×720 · LOCAL MEDIAPIPE</span>
+          </div>
+
+          <!-- Bottom-Left Live Form Banner -->
+          <div id="camera-cue-pill" class="absolute bottom-gutter-md left-gutter-md flex items-center gap-gutter-sm px-4 py-2 rounded-full bg-success-container text-on-success-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span id="camera-cue-text" class="font-label text-label-lg" data-design-text-token="label-lg">Optimal squat depth — drive through heels</span>
+          </div>
+        </div>
+
+        <!-- Camera Utility Controls Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-3 rounded-md bg-surface-container-low border border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="btn-toggle-skeleton" type="button" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant font-label text-label-sm text-primary hover:border-accent transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-sm">Skeleton Overlay: On</span>
+            </button>
+
+            <button id="btn-simulate-rep" type="button" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant font-label text-label-sm text-primary hover:border-accent transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">add_circle</span>
+              <span data-design-text-token="label-sm">Simulate Rep</span>
+            </button>
+          </div>
+
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">OpenCV.js + MediaPipe Pose · 14 ms inference</span>
+        </div>
+      </section>
+
+      <!-- Right Telemetry & Coaching Rail (4 cols) -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-md" aria-label="Live workout telemetry">
+
+        <!-- Rep Counter & Correct/Incorrect Stats -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Repetitions</h2>
+            <span class="font-mono text-mono-sm text-accent tabular-nums" data-design-text-token="mono-sm">SET 2 · 86% FORM</span>
+          </header>
+
+          <div class="flex items-baseline gap-gutter-sm">
+            <span id="rep-total" class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">14</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">total reps</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <div class="p-3 rounded-DEFAULT bg-surface-container border border-outline-variant flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Correct Reps</span>
+              <span id="rep-correct" class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">12</span>
+            </div>
+            <div class="p-3 rounded-DEFAULT bg-surface-container border border-outline-variant flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Incorrect Reps</span>
+              <span id="rep-incorrect" class="font-mono text-mono-md text-warning tabular-nums" data-design-text-token="mono-md">2</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Real-Time Posture Feedback Panel -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Posture Feedback</h2>
+            <!-- COMPONENT: badge-success -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Aligned</span>
+            </span>
+          </header>
+
+          <ul id="feedback-log" class="flex flex-col gap-gutter-sm">
+            <li class="flex items-start gap-gutter-sm p-3 rounded-DEFAULT bg-surface-container border border-outline-variant">
+              <span class="material-symbols-outlined text-success text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Full hip depth reached</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Rep 14 · Knee 92° · Hip 84°</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-gutter-sm p-3 rounded-DEFAULT bg-surface-container border border-outline-variant">
+              <span class="material-symbols-outlined text-warning text-title-md shrink-0 mt-0.5" aria-hidden="true">warning</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Slight forward torso lean</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Rep 11 · Keep chest lifted +4°</span>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Joint-Angle Information -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm mb-1">
+            <h2 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Joint Angles</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">LIVE DEG</span>
+          </header>
+
+          <div class="flex items-center justify-between py-2 border-b border-outline-variant">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Knee Flexion</span>
+            <span id="angle-knee" class="font-mono text-mono-md text-accent tabular-nums" data-design-text-token="mono-md">92°</span>
+          </div>
+          <div class="flex items-center justify-between py-2 border-b border-outline-variant">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Hip Hinge</span>
+            <span id="angle-hip" class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">84°</span>
+          </div>
+          <div class="flex items-center justify-between py-2">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Torso Lean</span>
+            <span id="angle-torso" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">28°</span>
+          </div>
+        </article>
+
+        <!-- Rep Depth Consistency Chart (Chart.js) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-primary" data-design-text-token="title-md">Rep Form Consistency</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">LAST 8 REPS</span>
+          </header>
+          <div class="w-full h-28">
+            <canvas id="rep-consistency-chart" aria-label="Rep form score chart"></canvas>
+          </div>
+        </article>
+
+      </aside>
+    </main>
+
+    <!-- End Session Summary Modal (Hidden until End Session clicked) -->
+    <div id="end-session-modal" hidden role="dialog" aria-modal="true" aria-labelledby="summary-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-scrim/80">
+      <div class="w-full max-w-md flex flex-col gap-gutter-lg p-gutter-xl rounded-lg bg-surface-container border border-outline-variant">
+        <header class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-accent uppercase tracking-wider" data-design-text-token="mono-sm">Session Complete</span>
+          <h2 id="summary-title" class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Bodyweight Squat Summary</h2>
+        </header>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="p-3 rounded-DEFAULT bg-surface-container-low border border-outline-variant flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Duration</span>
+            <span id="summary-time" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">08:42</span>
+          </div>
+          <div class="p-3 rounded-DEFAULT bg-surface-container-low border border-outline-variant flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Clean</span>
+            <span id="summary-correct" class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">12</span>
+          </div>
+          <div class="p-3 rounded-DEFAULT bg-surface-container-low border border-outline-variant flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Flagged</span>
+            <span id="summary-incorrect" class="font-mono text-mono-md text-warning tabular-nums" data-design-text-token="mono-md">2</span>
+          </div>
+        </div>
+
+        <footer class="flex items-center justify-end gap-gutter-sm">
+          <a href="../landing/FitzaLanding.html" class="px-gutter-md py-2.5 rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-bright" data-design-text-token="label-lg">Back to Overview</a>
+          <button id="btn-resume-session" type="button" class="px-gutter-lg py-2.5 rounded-full bg-accent text-on-accent font-label text-label-lg hover:bg-primary-container" data-design-text-token="label-lg">Resume Session</button>
+        </footer>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var running = true;
+      var seconds = 522; // 08:42
+      var totalReps = 14;
+      var correctReps = 12;
+      var incorrectReps = 2;
+      var skeletonVisible = true;
+
+      var timerEl = document.getElementById('workout-timer');
+      var statusTextEl = document.getElementById('session-status-text');
+      var btnStartPause = document.getElementById('btn-start-pause');
+      var btnStartPauseIcon = document.getElementById('btn-start-pause-icon');
+      var btnStartPauseLabel = document.getElementById('btn-start-pause-label');
+      var btnEnd = document.getElementById('btn-end-session');
+      var btnToggleSkeleton = document.getElementById('btn-toggle-skeleton');
+      var btnSimulateRep = document.getElementById('btn-simulate-rep');
+      var skeletonSvg = document.getElementById('pose-skeleton-svg');
+      var modalEl = document.getElementById('end-session-modal');
+      var btnResume = document.getElementById('btn-resume-session');
+
+      function formatTime(s) {
+        var mins = Math.floor(s / 60);
+        var secs = s % 60;
+        return (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+      }
+
+      setInterval(function () {
+        if (!running) return;
+        seconds += 1;
+        if (timerEl) timerEl.textContent = formatTime(seconds);
+      }, 1000);
+
+      if (btnStartPause) {
+        btnStartPause.addEventListener('click', function () {
+          running = !running;
+          btnStartPauseIcon.textContent = running ? 'pause' : 'play_arrow';
+          btnStartPauseLabel.textContent = running ? 'Pause' : 'Resume';
+          statusTextEl.textContent = running ? 'Live Pose Tracking' : 'Session Paused';
+        });
+      }
+
+      if (btnToggleSkeleton && skeletonSvg) {
+        btnToggleSkeleton.addEventListener('click', function () {
+          skeletonVisible = !skeletonVisible;
+          skeletonSvg.style.opacity = skeletonVisible ? '1' : '0';
+          var span = btnToggleSkeleton.querySelector('[data-design-text-token]');
+          if (span) span.textContent = skeletonVisible ? 'Skeleton Overlay: On' : 'Skeleton Overlay: Off';
+        });
+      }
+
+      var repScores = [94, 91, 96, 72, 95, 93, 97, 92];
+      var chartInstance = null;
+
+      function initChart() {
+        var ctx = document.getElementById('rep-consistency-chart');
+        if (!ctx || typeof Chart === 'undefined') return;
+        chartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14'],
+            datasets: [{
+              data: repScores,
+              backgroundColor: repScores.map(function (v) { return v >= 85 ? '#B8FF00' : '#FFBA4B'; }),
+              borderRadius: 4,
+              barPercentage: 0.65
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false }, tooltip: { enabled: true } },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: '#C2CAAD', font: { family: 'Fira Code', size: 10 } }
+              },
+              y: {
+                min: 50,
+                max: 100,
+                grid: { color: '#282A2D' },
+                ticks: { display: false }
+              }
+            }
+          }
+        });
+      }
+
+      initChart();
+
+      if (btnSimulateRep) {
+        btnSimulateRep.addEventListener('click', function () {
+          totalReps += 1;
+          var isClean = totalReps % 4 !== 0;
+          if (isClean) correctReps += 1;
+          else incorrectReps += 1;
+
+          document.getElementById('rep-total').textContent = String(totalReps);
+          document.getElementById('rep-correct').textContent = String(correctReps);
+          document.getElementById('rep-incorrect').textContent = String(incorrectReps);
+
+          var knee = isClean ? 90 + (totalReps % 5) : 108;
+          var hip = isClean ? 82 + (totalReps % 4) : 96;
+          var torso = isClean ? 26 + (totalReps % 3) : 36;
+          document.getElementById('angle-knee').textContent = knee + '°';
+          document.getElementById('angle-hip').textContent = hip + '°';
+          document.getElementById('angle-torso').textContent = torso + '°';
+
+          if (chartInstance) {
+            repScores.shift();
+            repScores.push(isClean ? 95 : 74);
+            chartInstance.data.labels.shift();
+            chartInstance.data.labels.push('R' + totalReps);
+            chartInstance.data.datasets[0].data = repScores;
+            chartInstance.data.datasets[0].backgroundColor = repScores.map(function (v) { return v >= 85 ? '#B8FF00' : '#FFBA4B'; });
+            chartInstance.update();
+          }
+        });
+      }
+
+      if (btnEnd && modalEl) {
+        btnEnd.addEventListener('click', function () {
+          running = false;
+          document.getElementById('summary-time').textContent = formatTime(seconds);
+          document.getElementById('summary-correct').textContent = String(correctReps);
+          document.getElementById('summary-incorrect').textContent = String(incorrectReps);
+          modalEl.removeAttribute('hidden');
+        });
+      }
+
+      if (btnResume && modalEl) {
+        btnResume.addEventListener('click', function () {
+          modalEl.setAttribute('hidden', '');
+          running = true;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

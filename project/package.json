@@ -1,0 +1,31 @@
+{
+  "name": "fitza",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "postinstall": "node scripts/copy-mediapipe-wasm.mjs",
+    "predev": "node scripts/copy-mediapipe-wasm.mjs",
+    "prebuild": "node scripts/copy-mediapipe-wasm.mjs",
+    "test": "node --test tests/analysis.test.mjs tests/data.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/fira-code": "5.3.1",
+    "@fontsource/material-symbols-outlined": "5.3.13",
+    "@fontsource/ubuntu": "5.3.1",
+    "@fontsource/wix-madefor-display": "5.3.1",
+    "@mediapipe/tasks-vision": "0.10.21",
+    "chart.js": "4.4.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "0.1.1",
+    "@tailwindcss/forms": "0.5.9",
+    "autoprefixer": "10.4.20",
+    "postcss": "8.4.47",
+    "tailwindcss": "3.4.14",
+    "vite": "5.4.10"
+  }
+}

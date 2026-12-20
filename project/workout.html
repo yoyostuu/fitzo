@@ -1,0 +1,317 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITZA — Live Workout Session</title>
+  <meta name="description" content="FITZA: on-device AI pose tracking for squats, push-ups and lunges. Your video never leaves your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23B8FF00%27/%3E%3Ccircle cx=%2716%27 cy=%269%27 r=%273.2%27 fill=%27%23131F00%27/%3E%3Cpath d=%27M8 14h16M16 14v7M16 21l-4 7M16 21l4 7%27 stroke=%27%23131F00%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 fill=%27none%27/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#111316">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-accent">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="min-h-screen flex flex-col" data-stitch-vh="min-h-screen===min-h-screen">
+
+    <!-- Top Session Header -->
+    <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg min-h-[4rem] py-2 flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand + Back Link -->
+        <div class="flex items-center gap-gutter-md">
+          <a href="index.html" class="inline-flex items-center gap-gutter-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm" aria-label="Back to FITZA overview">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-accent text-on-accent">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">accessibility_new</span>
+            </span>
+            <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">FITZA</span>
+          </a>
+
+          <!-- COMPONENT: badge-status -->
+          <span id="session-status-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant text-accent font-label text-label-sm">
+            <span id="session-status-dot" class="w-2 h-2 rounded-full bg-outline" aria-hidden="true"></span>
+            <span id="session-status-text" data-design-text-token="label-sm">Camera Off</span>
+          </span>
+          <a href="history.html" class="inline-flex items-center gap-1 font-label text-label-lg text-on-surface-variant hover:text-primary rounded-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span class="hidden sm:inline">History</span><span class="sr-only sm:hidden">History</span>
+          </a>
+        </div>
+
+        <!-- Detected Exercise & Timer -->
+        <div class="flex items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm px-3 py-1.5 rounded-DEFAULT bg-surface-container border border-outline-variant">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Detected:</span>
+            <span id="detected-exercise-name" class="font-headline text-title-md text-primary" data-design-text-token="title-md">Exercise not recognised</span>
+            <span class="font-mono text-mono-sm text-accent tabular-nums" id="detected-confidence" data-design-text-token="mono-sm">—</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs px-3 py-1.5 rounded-DEFAULT bg-surface-container border border-outline-variant">
+            <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">timer</span>
+            <span id="workout-timer" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">00:00</span>
+          </div>
+        </div>
+
+        <!-- Session Controls: Start / Pause / End -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <button id="btn-start-pause" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span id="btn-start-pause-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">videocam</span>
+            <span id="btn-start-pause-label" data-design-text-token="label-lg">Start Camera</span>
+          </button>
+
+          <!-- COMPONENT: button-destructive -->
+          <button id="btn-end-session" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-error-container text-on-error-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error">
+            <span data-design-text-token="label-lg">End Session</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Immersive Workout Stage -->
+    <main id="main" class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <div id="recovery-banner" hidden role="status" class="lg:col-span-12 flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-3 rounded-md bg-warning-container text-on-warning-container border border-warning">
+        <span id="recovery-text" class="font-body text-body-md"></span>
+        <span class="flex items-center gap-gutter-sm">
+          <a href="history.html" class="underline font-label text-label-lg">Open History</a>
+          <button id="btn-dismiss-recovery" type="button" class="px-3 py-1 rounded-full border border-current font-label text-label-sm">Dismiss</button>
+        </span>
+      </div>
+
+
+      <!-- Centerpiece: Large Live Webcam Preview + Pose Skeleton Overlay (8 cols) -->
+      <section class="lg:col-span-8 lg:sticky lg:top-24 lg:self-start flex flex-col gap-gutter-md" aria-label="Live camera pose preview">
+        <div class="relative aspect-video rounded-lg overflow-hidden bg-surface-container-lowest border border-outline-variant">
+          <!-- Live webcam feed (mirrored like a mirror; never recorded or uploaded) -->
+          <video id="webcam-video" class="absolute inset-0 w-full h-full object-contain -scale-x-100 bg-surface-container-lowest" autoplay muted playsinline aria-label="Live webcam preview" hidden></video>
+
+          <!-- Live pose landmarks + skeleton, drawn from MediaPipe results (same mirroring as the video) -->
+          <canvas id="pose-canvas" class="absolute inset-0 w-full h-full pointer-events-none -scale-x-100" aria-hidden="true"></canvas>
+
+          <!-- Camera Alignment Reticle (decorative, from the Stitch design) -->
+          <svg id="camera-reticle" viewBox="0 0 1280 720" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+            <g stroke="#8C9479" stroke-width="1.5" fill="none" opacity="0.5">
+              <path d="M 32 64 L 32 32 L 64 32"></path>
+              <path d="M 1216 32 L 1248 32 L 1248 64"></path>
+              <path d="M 32 656 L 32 688 L 64 688"></path>
+              <path d="M 1216 688 L 1248 688 L 1248 656"></path>
+            </g>
+          </svg>
+
+          <!-- Camera state panel: idle / loading / error -->
+          <div id="camera-state" class="absolute inset-0 flex flex-col items-center justify-center gap-gutter-sm px-gutter-lg text-center bg-surface-container-lowest text-on-surface-variant">
+            <span id="camera-state-icon" class="material-symbols-outlined text-[56px] text-outline" aria-hidden="true">videocam_off</span>
+            <h2 id="camera-state-title" class="font-label text-label-lg text-primary">Camera is off</h2>
+            <p id="camera-state-message" class="font-body text-body-sm text-outline max-w-md" role="status">Press Start Camera to begin. FITZA asks for camera access only when you start, and your video never leaves this device.</p>
+            <button id="btn-camera-action" type="button" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">videocam</span>
+              <span id="btn-camera-action-label">Start Camera</span>
+            </button>
+          </div>
+
+          <!-- Paused overlay (camera stays connected, frame is frozen) -->
+          <div id="pause-overlay" class="absolute inset-0 flex items-center justify-center bg-scrim/50 pointer-events-none" hidden>
+            <span class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-full bg-surface-container-lowest/90 border border-outline-variant text-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">pause_circle</span>
+              Paused
+            </span>
+          </div>
+
+          <!-- Top-Left Camera Source Pill -->
+          <div class="absolute top-gutter-md left-gutter-md flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-surface-container-lowest/90 border border-outline-variant">
+            <span class="material-symbols-outlined text-accent text-title-md" aria-hidden="true">videocam</span>
+            <span id="camera-source-text" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">CAMERA OFF</span>
+          </div>
+
+          <!-- Bottom-Left Live Form Banner -->
+          <div id="camera-cue-pill" class="absolute bottom-gutter-md left-gutter-md right-gutter-md sm:right-auto flex items-center gap-gutter-sm px-4 py-2 rounded-full bg-surface-container-high text-on-surface" role="status" aria-live="polite" hidden>
+            <span id="camera-cue-icon" class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <span id="camera-cue-text" class="font-label text-label-lg" data-design-text-token="label-lg">Start the camera to begin</span>
+          </div>
+        </div>
+
+        <!-- Camera Utility Controls Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-3 rounded-md bg-surface-container-low border border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="btn-toggle-skeleton" type="button" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant font-label text-label-sm text-primary hover:border-accent transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-sm">Skeleton Overlay: On</span>
+            </button>
+            <label id="camera-select-wrap" hidden class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">cameraswitch</span>
+              <span class="sr-only">Camera</span>
+              <select id="camera-select" aria-label="Choose camera" class="max-w-[14rem] truncate bg-surface-container-high border border-outline-variant rounded-full font-label text-label-sm text-primary py-1 pl-3 pr-8 focus:border-accent focus:ring-0"></select>
+            </label>
+          </div>
+
+          <span id="inference-stat" class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">MediaPipe Pose Landmarker (lite) · runs locally</span>
+        </div>
+        <article id="sets-card" aria-labelledby="sets-title" class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="sets-title" class="font-headline text-title-lg text-primary">Sets &amp; Rest</h2>
+            <span id="set-current-label" class="font-mono text-mono-sm text-accent tabular-nums" data-design-text-token="mono-sm">SET 1 · WAITING</span>
+          </header>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="btn-finish-set" type="button" disabled class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-accent text-on-accent font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change disabled:opacity-50">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">flag</span>
+              <span>Finish Set</span>
+            </button>
+            <label class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+              Rest
+              <select id="rest-select" class="bg-surface-container-high border border-outline-variant rounded-full font-label text-label-sm text-primary py-1 pl-3 pr-8 focus:border-accent focus:ring-0"></select>
+            </label>
+          </div>
+          <div id="rest-panel" hidden class="flex flex-col gap-gutter-sm p-gutter-md rounded-DEFAULT bg-surface-container border border-outline-variant">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span id="rest-time" role="timer" class="font-mono text-mono-lg text-accent tabular-nums" data-design-text-token="mono-lg">01:00</span>
+              <span id="rest-label" class="font-body text-body-sm text-on-surface-variant">Resting. Reps are not counted until you start the next set.</span>
+            </div>
+            <div class="h-1.5 rounded-full bg-surface-container-high overflow-hidden"><div id="rest-bar" class="h-full bg-accent" style="width:0%"></div></div>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <button id="btn-rest-pause" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-surface-container-high border border-outline-variant font-label text-label-lg text-primary hover:border-accent transition-colors duration-state-change ease-state-change disabled:opacity-50 disabled:hover:border-outline-variant"><span class="material-symbols-outlined text-title-md" aria-hidden="true">pause</span><span id="btn-rest-pause-label">Pause Rest</span></button>
+              <button id="btn-rest-skip" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-accent text-on-accent font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change disabled:opacity-50"><span class="material-symbols-outlined text-title-md" aria-hidden="true">skip_next</span><span id="btn-rest-skip-label">Skip Rest · Start Next Set</span></button>
+            </div>
+          </div>
+          <ol id="set-list" aria-label="Completed sets" class="flex flex-col gap-2"></ol>
+          <p id="set-list-empty" class="font-body text-body-sm text-on-surface-variant">No sets yet. Start your exercise. FITZA opens a set with your first counted rep.</p>
+        </article>
+
+        <article id="rep-timeline-card" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-lg text-primary">Rep Timeline</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant">CLEAN <span class="text-success">&#9679;</span> FLAGGED <span class="text-warning">&#9679;</span> UNCHECKED <span class="text-outline">&#9679;</span></span>
+          </header>
+          <ol id="rep-timeline" class="flex flex-wrap gap-gutter-sm" aria-label="Rep results in order"></ol>
+          <p id="rep-timeline-empty" class="font-body text-body-sm text-on-surface-variant">No reps yet. Get into position and start your exercise.</p>
+        </article>
+      
+        <details class="rounded-md bg-surface-container-low border border-outline-variant px-gutter-lg py-3">
+          <summary class="cursor-pointer font-label text-label-lg text-primary">Privacy: what stays on this device</summary>
+          <p class="pt-2 font-body text-body-sm text-on-surface-variant">Your camera feed is analysed locally in this browser by MediaPipe. Video and frames are never recorded, uploaded or stored. Only workout numbers (reps, sets, durations, form results) are saved in this browser&rsquo;s local storage so you can review them in <a class="text-accent underline" href="history.html">History</a>; you can delete them at any time. Form feedback is guidance from 2D landmarks, not medical advice.</p>
+        </details>
+      </section>
+
+      <!-- Right Telemetry & Coaching Rail (4 cols) -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-md" aria-label="Live workout telemetry">
+
+        <!-- Rep Counter & Correct/Incorrect Stats -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Repetitions</h2>
+            <span class="font-mono text-mono-sm text-accent tabular-nums" id="set-summary" data-design-text-token="mono-sm">WAITING</span>
+          </header>
+
+          <div class="flex items-baseline gap-gutter-sm">
+            <span id="rep-total" class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">—</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md" id="rep-total-label">total reps</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <div class="p-3 rounded-DEFAULT bg-surface-container border border-outline-variant flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Correct Reps</span>
+              <span id="rep-correct" class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">—</span>
+            </div>
+            <div class="p-3 rounded-DEFAULT bg-surface-container border border-outline-variant flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Incorrect Reps</span>
+              <span id="rep-incorrect" class="font-mono text-mono-md text-warning tabular-nums" data-design-text-token="mono-md">—</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Real-Time Posture Feedback Panel -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Posture Feedback</h2>
+            <!-- COMPONENT: badge-success -->
+            <span id="posture-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm">
+              <span id="posture-badge-text" data-design-text-token="label-sm">Waiting</span>
+            </span>
+          </header>
+
+          <ul id="feedback-log" class="flex flex-col gap-gutter-sm">
+            <li id="feedback-placeholder" class="flex items-start gap-gutter-sm p-3 rounded-DEFAULT bg-surface-container border border-outline-variant">
+              <span class="material-symbols-outlined text-outline text-title-md shrink-0 mt-0.5" aria-hidden="true">info</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Waiting for your first rep</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">FITZA recognises squats, push-ups and lunges automatically. Stand side-on or at about 45° to the camera with your whole body in view. Feedback is guidance only, not medical advice.</span>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Joint-Angle Information -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm mb-1">
+            <h2 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Joint Angles</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">LIVE DEG</span>
+          </header>
+
+          <div class="flex items-center justify-between py-2 border-b border-outline-variant">
+            <span id="angle-label-1" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Knee Flexion</span>
+            <span id="angle-knee" class="font-mono text-mono-md text-accent tabular-nums" data-design-text-token="mono-md">—</span>
+          </div>
+          <div class="flex items-center justify-between py-2 border-b border-outline-variant">
+            <span id="angle-label-2" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Hip Hinge</span>
+            <span id="angle-hip" class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">—</span>
+          </div>
+          <div class="flex items-center justify-between py-2">
+            <span id="angle-label-3" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Torso Lean</span>
+            <span id="angle-torso" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">—</span>
+          </div>
+        </article>
+
+        <!-- Rep Depth Consistency Chart (Chart.js) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-sm p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-primary" data-design-text-token="title-md">Rep Form Consistency</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">LAST 8 REPS</span>
+          </header>
+          <div class="w-full h-28">
+            <canvas id="rep-consistency-chart" aria-label="Rep form score chart"></canvas>
+          </div>
+        </article>
+
+      </aside>
+    </main>
+
+    <!-- End Session Summary Modal (Hidden until End Session clicked) -->
+    <div id="end-session-modal" hidden role="dialog" aria-modal="true" aria-labelledby="summary-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-scrim/80">
+      <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto flex flex-col gap-gutter-lg p-gutter-xl rounded-lg bg-surface-container border border-outline-variant">
+        <header class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-accent uppercase tracking-wider" data-design-text-token="mono-sm">Session Complete</span>
+          <h2 id="summary-title" class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Session Summary</h2>
+        </header>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="p-3 rounded-DEFAULT bg-surface-container-low border border-outline-variant flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Duration</span>
+            <span id="summary-time" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">00:00</span>
+          </div>
+          <div class="p-3 rounded-DEFAULT bg-surface-container-low border border-outline-variant flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Good form</span>
+            <span id="summary-correct" class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">—</span>
+          </div>
+          <div class="p-3 rounded-DEFAULT bg-surface-container-low border border-outline-variant flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Needs work</span>
+            <span id="summary-incorrect" class="font-mono text-mono-md text-warning tabular-nums" data-design-text-token="mono-md">—</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="p-3 rounded-DEFAULT bg-surface-container-low border border-outline-variant flex flex-col gap-0.5"><span class="font-label text-label-sm text-on-surface-variant">Total reps</span><span id="summary-total" class="font-mono text-mono-md text-primary tabular-nums">0</span></div>
+          <div class="p-3 rounded-DEFAULT bg-surface-container-low border border-outline-variant flex flex-col gap-0.5"><span class="font-label text-label-sm text-on-surface-variant">Unchecked</span><span id="summary-unverified" class="font-mono text-mono-md text-on-surface-variant tabular-nums">0</span></div>
+          <div class="p-3 rounded-DEFAULT bg-surface-container-low border border-outline-variant flex flex-col gap-0.5"><span class="font-label text-label-sm text-on-surface-variant">Form consistency</span><span id="summary-consistency" class="font-mono text-mono-md text-primary tabular-nums">—</span></div>
+        </div>
+        <ul id="summary-sets" aria-label="Sets in this session" class="flex flex-col gap-2"></ul>
+
+        <p id="summary-note" class="font-body text-body-sm text-on-surface-variant">Camera stopped. Counts only include reps FITZA could verify; form checks are guidance, not medical advice.</p>
+
+        <footer class="flex flex-wrap items-center justify-end gap-gutter-sm">
+          <a href="history.html" class="px-gutter-md py-2.5 rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-bright" data-design-text-token="label-lg">View History</a>
+          <button id="btn-resume-session" type="button" class="px-gutter-lg py-2.5 rounded-full bg-accent text-on-accent font-label text-label-lg hover:bg-primary-container" data-design-text-token="label-lg">New Session</button>
+        </footer>
+      </div>
+    </div>
+
+  </div>
+
+  
+
+
+  <script type="module" src="./src/workout.js"></script>
+</body></html>

@@ -1,0 +1,22 @@
+# Netlify: connect the repository whose root contains this file (the Fitza/ folder).
+# For a drag-and-drop deploy no config is needed: build locally and drop project/dist onto https://app.netlify.com/drop
+[build]
+  base    = "project"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Webcam access needs HTTPS (Netlify provides it automatically) and must not be blocked by a permissions policy.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Permissions-Policy = "camera=(self)"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

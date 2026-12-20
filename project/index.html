@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITZA — Move better. Train smarter.</title>
+  <meta name="description" content="FITZA: on-device AI pose tracking for squats, push-ups and lunges. Your video never leaves your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23B8FF00%27/%3E%3Ccircle cx=%2716%27 cy=%269%27 r=%273.2%27 fill=%27%23131F00%27/%3E%3Cpath d=%27M8 14h16M16 14v7M16 21l-4 7M16 21l4 7%27 stroke=%27%23131F00%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 fill=%27none%27/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#111316">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-accent">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="min-h-screen flex flex-col" data-stitch-vh="min-h-screen===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 bg-surface/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="index.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-accent text-on-accent">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">accessibility_new</span>
+          </span>
+          <span class="font-headline text-title-lg tracking-tight text-primary" data-design-text-token="title-lg">FITZA</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">How It Works</a>
+          <a href="#features" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Core Features</a>
+          <a href="workout.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Live Studio</a>
+          <a href="history.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">History</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <button id="btn-mobile-menu" type="button" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant text-primary" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span class="material-symbols-outlined" aria-hidden="true">menu</span></button>
+          <!-- COMPONENT: button-primary -->
+          <a href="workout.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+            <span data-design-text-token="label-lg">Start Your Session</span>
+          </a>
+        </div>
+      </div>
+      <nav id="mobile-menu" aria-label="Mobile" hidden class="md:hidden border-t border-outline-variant px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+        <a href="#how-it-works" class="font-label text-label-lg text-on-surface-variant hover:text-primary">How It Works</a>
+        <a href="#features" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Core Features</a>
+        <a href="workout.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Live Studio</a>
+        <a href="history.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">History</a>
+      </nav>
+    </header>
+
+    <main id="main" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl lg:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <!-- Hero Copy -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant text-accent font-label text-label-sm">
+              <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm">On-Device AI Pose Coaching</span>
+            </span>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-primary text-balance">Move better. Train smarter.</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">Your personal AI fitness coach. Understand your movement, improve your form and track every repetition in real time.</p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="workout.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="label-lg">Start Your Session</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <span data-design-text-token="label-lg">Explore FITZA</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm text-on-surface-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-accent text-title-md" aria-hidden="true">shield_lock</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">100% local browser processing</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-accent text-title-md" aria-hidden="true">bolt</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Live pose tracking on your device</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Pose Skeleton Visualization -->
+          <div class="lg:col-span-6">
+            <div role="img" aria-label="Illustration of a pose skeleton with a knee-angle readout" class="relative aspect-[4/3] rounded-lg overflow-hidden bg-surface-container-lowest border border-outline-variant" style="background-image:radial-gradient(circle at 50% 40%, #1f2a10 0%, #111316 70%)">
+
+              <!-- SVG Human Pose Skeleton Overlay -->
+              <svg viewBox="0 0 1000 750" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                <!-- Torso & Limb Bones -->
+                <g stroke="#B8FF00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+                  <!-- Shoulders -->
+                  <line x1="465" y1="250" x2="535" y2="240"></line>
+                  <!-- Spine / Torso -->
+                  <line x1="465" y1="250" x2="375" y2="425"></line>
+                  <line x1="535" y1="240" x2="450" y2="425"></line>
+                  <!-- Hips -->
+                  <line x1="375" y1="425" x2="450" y2="425"></line>
+                  <!-- Right Arm -->
+                  <line x1="465" y1="250" x2="510" y2="345"></line>
+                  <line x1="510" y1="345" x2="615" y2="245"></line>
+                  <!-- Left Arm -->
+                  <line x1="535" y1="240" x2="640" y2="330"></line>
+                  <line x1="640" y1="330" x2="615" y2="245"></line>
+                  <!-- Right Leg -->
+                  <line x1="375" y1="425" x2="410" y2="495"></line>
+                  <line x1="410" y1="495" x2="395" y2="625"></line>
+                  <!-- Left Leg -->
+                  <line x1="450" y1="425" x2="600" y2="470"></line>
+                  <line x1="600" y1="470" x2="565" y2="595"></line>
+                  <!-- Head / Neck -->
+                  <line x1="500" y1="245" x2="525" y2="160"></line>
+                </g>
+
+                <!-- Knee Angle Arc -->
+                <path d="M 555 456 A 46 46 0 0 1 590 512" fill="none" stroke="#4AE176" stroke-width="3" stroke-dasharray="4 3"></path>
+
+                <!-- Joint Landmarks -->
+                <g fill="#B8FF00" stroke="#111316" stroke-width="2.5">
+                  <circle cx="525" cy="160" r="6"></circle>
+                  <circle cx="465" cy="250" r="6"></circle>
+                  <circle cx="535" cy="240" r="6"></circle>
+                  <circle cx="510" cy="345" r="5.5"></circle>
+                  <circle cx="640" cy="330" r="5.5"></circle>
+                  <circle cx="615" cy="245" r="5.5"></circle>
+                  <circle cx="375" cy="425" r="6.5"></circle>
+                  <circle cx="450" cy="425" r="6.5"></circle>
+                  <circle cx="410" cy="495" r="6.5"></circle>
+                  <circle cx="600" cy="470" r="7.5" class="pose-joint-pulse"></circle>
+                  <circle cx="395" cy="625" r="6"></circle>
+                  <circle cx="565" cy="595" r="6"></circle>
+                </g>
+
+                <!-- Floating Biomechanical Callouts -->
+                <g>
+                  <rect x="620" y="438" width="136" height="44" rx="8" fill="#1A1C1F" fill-opacity="0.92" stroke="#424A33" stroke-width="1.5"></rect>
+                  <text x="634" y="456" fill="#C2CAAD" font-family="Ubuntu, sans-serif" font-size="11" font-weight="500">KNEE FLEXION</text>
+                  <text x="634" y="473" fill="#B8FF00" font-family="Fira Code, monospace" font-size="15" font-weight="700">92° OPTIMAL</text>
+
+                  <rect x="200" y="388" width="144" height="44" rx="8" fill="#1A1C1F" fill-opacity="0.92" stroke="#424A33" stroke-width="1.5"></rect>
+                  <text x="214" y="406" fill="#C2CAAD" font-family="Ubuntu, sans-serif" font-size="11" font-weight="500">HIP DEPTH</text>
+                  <text x="214" y="423" fill="#4AE176" font-family="Fira Code, monospace" font-size="15" font-weight="700">84° PARALLEL</text>
+                </g>
+              </svg>
+
+              <!-- Top-left & Bottom-left Frame Telemetry -->
+              <div class="absolute top-gutter-md left-gutter-md flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-surface-container-lowest/90 border border-outline-variant">
+                <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">33 BODY LANDMARKS</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- How FITZA Works (3 Simple Steps) -->
+      <section id="how-it-works" class="border-t border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-12">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance" data-design-text-token="headline-lg">How FITZA works in three simple steps</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">No wearables, no sensors, and no cloud uploads. Your webcam and browser handle full biomechanical tracking locally.</p>
+            </div>
+            <a href="workout.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-accent hover:underline shrink-0" data-design-text-token="label-lg">
+              <span>Launch Live Workout</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Step 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-accent uppercase tracking-wider" data-design-text-token="mono-sm">Step 1</span>
+                <span class="material-symbols-outlined text-accent text-headline-md" aria-hidden="true">videocam</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Position your camera</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Step into frame at laptop or desk height. MediaPipe Pose maps 33 skeletal keypoints locally in your browser.</p>
+              </div>
+            </article>
+
+            <!-- Step 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-accent uppercase tracking-wider" data-design-text-token="mono-sm">Step 2</span>
+                <span class="material-symbols-outlined text-accent text-headline-md" aria-hidden="true">straighten</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Move with live cues</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">FITZA computes joint angles in real time—flagging shallow depth, torso lean, or knee drift before bad habits stick.</p>
+              </div>
+            </article>
+
+            <!-- Step 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-outline-variant">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-accent uppercase tracking-wider" data-design-text-token="mono-sm">Step 3</span>
+                <span class="material-symbols-outlined text-accent text-headline-md" aria-hidden="true">verified</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Track clean repetitions</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Every rep is checked against simple rule-based form thresholds, separating good-form reps from flagged ones. Reps FITZA cannot verify are counted but not scored.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Three Core Features (Asymmetric Bento Layout) -->
+      <section id="features" class="border-t border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-section">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm mb-12">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance" data-design-text-token="headline-lg">Built for movement precision</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Pose tracking, rep counting and form rules work together in your browser. The cards below are illustrative examples, not measured data.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+            <!-- Feature 1: Intelligent Form Correction (Dominant Left Feature) -->
+            <article class="lg:col-span-7 flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-md bg-surface-container-low border border-outline-variant">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <!-- COMPONENT: badge-success -->
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Real-Time Coaching</span>
+                  </span>
+                  <span class="material-symbols-outlined text-accent text-headline-md" aria-hidden="true">analytics</span>
+                </div>
+
+                <h3 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Intelligent Form Correction</h3>
+                <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">Vector math calculates knee, hip, elbow and torso angles frame by frame from your webcam. When alignment drifts, FITZA surfaces immediate, actionable cues—never vague scores.</p>
+              </div>
+
+              <!-- Mini Telemetry Preview Strip -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+                <div class="p-gutter-md rounded-DEFAULT bg-surface-container border border-outline-variant flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Knee Angle</span>
+                  <span class="font-mono text-mono-md text-accent tabular-nums" data-design-text-token="mono-md">92°</span>
+                  <span class="font-body text-body-sm text-success" data-design-text-token="body-sm">Optimal depth</span>
+                </div>
+                <div class="p-gutter-md rounded-DEFAULT bg-surface-container border border-outline-variant flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Hip Hinge</span>
+                  <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">84°</span>
+                  <span class="font-body text-body-sm text-success" data-design-text-token="body-sm">Neutral pelvis</span>
+                </div>
+                <div class="p-gutter-md rounded-DEFAULT bg-surface-container border border-outline-variant flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Torso Lean</span>
+                  <span class="font-mono text-mono-md text-warning tabular-nums" data-design-text-token="mono-md">34°</span>
+                  <span class="font-body text-body-sm text-warning" data-design-text-token="body-sm">Lift chest +4°</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Right Column: Stacked Features 2 & 3 -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+              <!-- Feature 2: Exercise Recognition -->
+              <article class="flex-1 flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Exercise Recognition</h3>
+                    <span class="material-symbols-outlined text-accent text-headline-md" aria-hidden="true">center_focus_strong</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Start moving and FITZA identifies squats, push-ups and lunges automatically—switching tracking rules between sets.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="px-3 py-1 rounded-full bg-surface-container-high border border-accent text-accent font-mono text-mono-sm" data-design-text-token="mono-sm">Squat · 98%</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Push-Up</span>
+                  <span class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">Lunge</span>
+                </div>
+              </article>
+
+              <!-- Feature 3: Automatic Rep Tracking -->
+              <article class="flex-1 flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">Automatic Rep Tracking</h3>
+                    <span class="material-symbols-outlined text-accent text-headline-md" aria-hidden="true">counter_1</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">A per-exercise state machine tracks the down and up phases, logging good-form, flagged and unverified repetitions, set by set.</p>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-3 rounded-DEFAULT bg-surface-container border border-outline-variant">
+                  <div class="flex items-baseline gap-gutter-sm">
+                    <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">14</span>
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Reps</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">12 Clean</span>
+                    <span class="font-mono text-mono-sm text-warning tabular-nums" data-design-text-token="mono-sm">2 Flagged</span>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+    
+      <section id="privacy" class="border-t border-outline-variant" aria-labelledby="privacy-title">
+        <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl grid gap-gutter-lg md:grid-cols-3">
+          <div class="md:col-span-1 flex flex-col gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-surface-container-high text-accent"><span class="material-symbols-outlined" aria-hidden="true">shield_lock</span></span>
+            <h2 id="privacy-title" class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Privacy by design</h2>
+          </div>
+          <ul class="md:col-span-2 flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            <li><strong class="text-primary">Pose processing is local.</strong> The camera feed is analysed inside your browser by MediaPipe. Video and frames are never recorded, uploaded or stored.</li>
+            <li><strong class="text-primary">Only workout numbers are saved.</strong> Reps, sets, durations and form results are kept in this browser&rsquo;s local storage so you can review them in History. Nothing is sent to a server, and you can delete one session or everything at any time.</li>
+            <li><strong class="text-primary">Not medical advice.</strong> FITZA gives rule-based form guidance from 2D camera landmarks. It cannot diagnose or prevent injury.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Clean Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-accent text-on-accent">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">accessibility_new</span>
+            </span>
+            <span class="font-headline text-title-md text-primary" data-design-text-token="title-md">FITZA</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Local pose tracking powered by MediaPipe Pose. No video leaves your browser. Form feedback is guidance, not medical advice.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#how-it-works" class="font-label text-label-sm text-on-surface-variant hover:text-primary" data-design-text-token="label-sm">How It Works</a>
+          <a href="#privacy" class="font-label text-label-sm text-on-surface-variant hover:text-primary" data-design-text-token="label-sm">Privacy</a>
+          <a href="history.html" class="font-label text-label-sm text-on-surface-variant hover:text-primary" data-design-text-token="label-sm">History</a>
+          <a href="#features" class="font-label text-label-sm text-on-surface-variant hover:text-primary" data-design-text-token="label-sm">Core Features</a>
+          <a href="workout.html" class="font-label text-label-sm text-accent hover:underline" data-design-text-token="label-sm">Start Your Session</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+  <script type="module" src="./src/main.js"></script>
+</body></html>
